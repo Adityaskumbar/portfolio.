@@ -92,7 +92,7 @@ contactForm?.addEventListener('submit', async (event) => {
   try {
     const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(contactForm))) });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.detail || 'Transmission failed.');
+    if (!response.ok) throw new Error(result.error || result.detail || 'Transmission failed.');
     formStatus.textContent = result.message;
     contactForm.reset();
   } catch (error) {

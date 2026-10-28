@@ -1,29 +1,22 @@
 import json
+import os
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
-from jinja2 import Environment, FileSystemLoader, select_autoescape
-from pydantic import BaseModel
+from flask import Flask, jsonify, render_template, request
 
 APP_DIR = Path(__file__).resolve().parent
 ROOT_DIR = APP_DIR.parent
 DATA_PATH = APP_DIR / "data.json"
-MESSAGES_PATH = ROOT_DIR / "messages.txt"
-
-app = FastAPI(title="Aditya Kumbar Portfolio")
-app.mount("/static", StaticFiles(directory=ROOT_DIR / "static"), name="static")
-environment = Environment(
-    loader=FileSystemLoader(ROOT_DIR / "templates"),
-    autoescape=select_autoescape(["html", "xml"]),
+MESSAGES_PATH = Path(
+    os.environ.get("MESSAGES_PATH", str(ROOT_DIR / "messages.txt"))
 )
 
-
-class ContactMessage(BaseModel):
-    name: str
-    email: str
-    message: str
+app = Flask(
+    __name__,
+    template_folder=str(ROOT_DIR / "templates"),
+    static_folder=str(ROOT_DIR / "static"),
+    static_url_path="/static",
+)
 
 
 def load_data() -> dict:
@@ -31,26 +24,54 @@ def load_data() -> dict:
         return json.load(data_file)
 
 
-@app.get("/", response_class=HTMLResponse)
-async def portfolio(request: Request) -> HTMLResponse:
-    template = environment.get_template("index.html")
-    return HTMLResponse(template.render(request=request, data=load_data()))
+@app.get("/")
+def portfolio():
+    return render_template("index.html", data=load_data())
 
 
 @app.get("/api/projects")
-async def projects() -> list[dict]:
-    return load_data()["projects"]
+def projects():
+    return jsonify(load_data()["projects"])
 
 
 @app.get("/api/skills")
-async def skills() -> dict[str, list[str]]:
-    return load_data()["skills"]
+def skills():
+    return jsonify(load_data()["skills"])
 
 
 @app.post("/api/contact")
-async def contact(message: ContactMessage) -> dict[str, str]:
-    with MESSAGES_PATH.open("a", encoding="utf-8") as messages_file:
-        messages_file.write(
-            f"Name: {message.name}\nEmail: {message.email}\nMessage: {message.message}\n---\n"
+def contact():
+    message = request.get_json(silent=True)
+    if not isinstance(message, dict):
+        return jsonify({"error": "A JSON request body is required."}), 400
+
+    required_fields = ("name", "email", "message")
+    if any(
+        not isinstance(message.get(field), str) or not message[field].strip()
+        for field in required_fields
+    ):
+        return jsonify({"error": "Name, email, and message are required."}), 400
+
+    try:
+        with MESSAGES_PATH.open("a", encoding="utf-8") as messages_file:
+            messages_file.write(
+                f"Name: {message['name']}\n"
+                f"Email: {message['email']}\n"
+                f"Message: {message['message']}\n"
+                "---\n"
+            )
+    except OSError:
+        app.logger.exception("Unable to persist contact message")
+        return (
+            jsonify(
+                {
+                    "error": (
+                        "Messages are temporarily unavailable. "
+                        "Please use the email link instead."
+                    )
+                }
+            ),
+            503,
         )
-    return {"message": "Message received. Thanks for reaching out!"}
+
+    return jsonify({"message": "Message received. Thanks for reaching out!"})
