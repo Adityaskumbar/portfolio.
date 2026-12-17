@@ -1,73 +1,71 @@
 {
   "name": "Aditya Kumbar",
-  "title": "ECE @ REVA University",
+  "title": "Software Development Engineer / Data Engineer",
   "tagline": "From silicon to software: I build hardware that thinks.",
   "location": "Belagavi, Karnataka",
-  "about": "Engineering undergraduate at REVA University (B.Tech ECE, graduating 2027) who builds full-stack and AI-integrated applications with Python (FastAPI), Node.js, React and AWS, and connects them to real hardware like ESP32 and FPGAs. I design REST APIs, work with SQL and NoSQL databases, containerize services with Docker and automate testing with CI/CD on GitHub Actions. I use AI coding assistants like GitHub Copilot and Cursor to ship faster, and I review generated code for correctness and security. Currently looking for a Software Development Engineer internship.",
+  "about": "To begin my career as a Software Development Engineer / Data Engineer, applying Python, SQL and C++ to build reliable software and data solutions. Final-year Electronics and Communication Engineering student with project experience in streaming price data, deep learning with a Python backend and a database-backed mobile application.",
   "stats": [
     {"value": 10, "unit": " ns", "label": "FPGA signal detection latency"},
     {"value": 38, "unit": "", "label": "plant disease classes detected"},
     {"value": 14, "unit": "", "label": "crops covered"},
-    {"value": 2, "unit": "nd place", "label": "InnovateX 4.0 International Tech Fest"}
+    {"value": 8, "unit": "+", "label": "hackathons participated"}
   ],
   "skills": {
-    "Languages": ["Python", "JavaScript", "C++", "C", "SQL", "Verilog HDL", "Java (basics)"],
-    "Front End": ["React", "HTML", "CSS", "JavaScript"],
-    "Back End & APIs": ["FastAPI", "Node.js", "Express.js", "REST APIs", "WebSockets"],
-    "Databases": ["MySQL", "MongoDB", "Firebase", "DBMS"],
-    "Cloud & DevOps": ["AWS", "Docker", "GitHub Actions (CI/CD)", "Git", "GitHub", "Linux", "Google Cloud Storage", "Cloud Computing"],
-    "AI & ML": ["Deep Learning", "Image Classification", "CNNs", "Computer Vision", "OpenCV", "TensorFlow", "Machine Learning", "Predictive Analytics", "Data Analytics", "LLM API Integration"],
-    "AI Dev Tools": ["GitHub Copilot", "Cursor", "ChatGPT"],
-    "Testing & Quality": ["pytest", "Unit Testing", "Automated Test Suites", "Code Review", "SDLC"],
-    "Embedded & Hardware": ["ESP32", "ESP32-CAM", "Embedded C", "STM32", "ARM Cortex LPC1768", "8051", "Sensors", "KiCad"],
-    "FPGA & Digital Design": ["Verilog HDL", "RTL Design", "Nexys 4 DDR FPGA", "Vivado", "ModelSim", "UART"],
-    "CS Fundamentals": ["Data Structures", "Algorithms", "Object-Oriented Programming", "Computer Networks", "Cisco Packet Tracer"],
-    "Tools & Platforms": ["VS Code", "Android Studio", "LeetCode", "HackerRank"],
+    "Programming Languages": ["C++", "Python", "SQL", "Verilog HDL"],
+    "Databases": ["MySQL", "MongoDB", "Firebase"],
+    "Developer Tools": ["Linux", "Git", "GitHub", "VS Code", "Android Studio"],
+    "Core Subjects": ["Object-Oriented Programming", "Operating Systems", "Computer Networks", "Digital Electronics"],
+    "Embedded and Hardware": ["ESP32", "UART", "SPI", "I2C", "RTL Design", "FPGA (Artix-7)", "Vivado"],
     "Soft Skills": ["Communication", "Teamwork", "Problem Solving", "Time Management"]
   },
   "projects": [
     {
-      "title": "Real-Time Trading Signal Dashboard with FPGA Acceleration",
-      "category": "Full-Stack · FPGA · DevOps",
-      "description": "React front end and FastAPI backend streaming live BTC/USD prices from two exchange feeds over WebSockets, showing EMA status, arbitrage status, latency and buy/sell signals. Signal detection runs on a Verilog pipeline on a Nexys 4 DDR FPGA over UART, measured at 10 ns detection latency with an on-chip cycle counter and benchmarked against a Python version. Containerized with Docker, deployed on AWS, with a GitHub Actions CI/CD pipeline running pytest and a 3-scenario hardware testbench on every push.",
-      "tech": ["React", "FastAPI", "WebSockets", "Docker", "AWS", "GitHub Actions", "pytest", "Verilog", "Nexys 4 DDR", "UART"],
+      "title": "Low-Latency Trading Signal System (FPGA)",
+      "category": "Python · Verilog · Vivado",
+      "description": "Built a Python live dashboard streaming BTC/USD prices from two exchange feeds over UART to an FPGA. Designed the processing pipeline with UART RX/TX, a packet parser, and parallel EMA-momentum and cross-feed arbitrage detectors. Measured 10 ns signal-detection latency (1 clock cycle at 100 MHz) on hardware and compared it against an equivalent Python implementation. Verified with a 3-scenario testbench (baseline, EMA signal, arbitrage signal), all passing.",
+      "tech": ["Python", "Verilog", "Vivado", "UART", "FPGA", "EMA", "Arbitrage"],
       "github": "https://github.com/Adityaskumbar"
     },
     {
-      "title": "AI-Based Plant Disease Detection Platform",
-      "category": "AI · Computer Vision · Agriculture",
-      "description": "A deep-learning classifier covering 38 disease and healthy classes across 14 crops, served through FastAPI REST endpoints; a mobile app calls the API for diagnoses and treatment recommendations stored in a database; an ESP32-CAM sends leaf images to the backend for real-time crop monitoring.",
-      "tech": ["Python", "FastAPI", "REST API", "Deep Learning", "CNN", "OpenCV", "TensorFlow", "Mobile App", "ESP32-CAM", "Firebase", "Google Cloud Storage"],
+      "title": "AI-Based Plant Disease Detection",
+      "category": "Python · Deep Learning · ESP32-CAM",
+      "description": "Built a deep-learning classifier for 38 disease and healthy classes across 14 crops with a Python backend. Developed a mobile application for disease diagnosis and treatment recommendations, backed by a database. Developed ESP32-CAM firmware on FreeRTOS to capture leaf images and upload them over Wi-Fi for real-time crop monitoring.",
+      "tech": ["Python", "Deep Learning", "ESP32-CAM", "FreeRTOS", "Wi-Fi", "Database", "Mobile Application"],
       "github": "https://github.com/Adityaskumbar"
     },
     {
-      "title": "AI-Powered Diabetic Foot Ulcer Risk Monitoring System",
-      "category": "AI + IoT · Healthcare",
-      "description": "Collects temperature and moisture readings from sensors on an ESP32 and analyses them with a Python predictive model to flag early ulcer risk in real time.",
-      "tech": ["Python", "ESP32", "Sensors", "Predictive Analytics", "Machine Learning"],
+      "title": "Smart Diabetic Foot Ulcer Detection System",
+      "category": "ESP32 · Biomedical Sensors",
+      "description": "Developed a data-acquisition system on ESP32 that collects temperature and moisture readings via I2C and ADC. Implemented predictive monitoring on temperature and moisture data for early ulcer-risk detection.",
+      "tech": ["ESP32", "I2C", "ADC", "Temperature Sensor", "Moisture Sensor", "Predictive Monitoring"],
+      "github": "https://github.com/Adityaskumbar"
+    },
+    {
+      "title": "5-Stage Pipelined RISC-V Processor",
+      "category": "Verilog · Vivado · Artix-7",
+      "description": "Designed a pipelined RV32I processor with data forwarding, hazard detection and branch flushing; ran a Fibonacci program on an Artix-7 FPGA. Integrated an AXI4-Lite master for memory-mapped peripherals and verified the design with Verilog testbenches.",
+      "tech": ["Verilog", "Vivado", "Artix-7", "RV32I", "AXI4-Lite", "Testbench"],
       "github": "https://github.com/Adityaskumbar"
     }
   ],
   "education": [
-    {"degree": "B.Tech ECE", "institution": "REVA University, Bengaluru", "period": "2023–2027", "score": "CGPA 7.64", "coursework": "Data Structures, Algorithms, OOP, Computer Networks"},
-    {"degree": "PUC", "institution": "CLE PU College, Chikkodi", "period": "2023", "score": "80.33%"},
-    {"degree": "SSLC", "institution": "GHS Majalatti", "period": "2021", "score": "82.33%"}
+    {"degree": "B.Tech, Electronics and Communication Engineering", "institution": "REVA University, Bengaluru", "period": "2023 – 2027", "score": "CGPA: 7.64 / 10"},
+    {"degree": "Pre-University Course (PUC)", "institution": "CLE PU College, Chikkodi", "period": "2023", "score": "Percentage: 80.33%"}
   ],
   "achievements": [
-    "Second Place (First Runner-Up), Embedded Category, InnovateX 4.0 International Tech Fest, Presidency University, Bengaluru (April 2026)",
-    "Shortlisted for the in-person interview round, Siemens GBS Campus Hackathon (2026)",
-    "Participant, Design and Innovation Clinic 2026, CMTI Campus"
+    "Second Place (First Runner-Up), Embedded Category – InnovateX 4.0 International Tech Fest, Bengaluru (Apr 2026); participant, Design and Innovation Clinic 2026, CMTI",
+    "Participated in 8+ hackathons"
   ],
-  "volunteering": ["REVA University 9th Annual Convocation (2026)", "Technical workshops on IoT"],
+  "volunteering": ["Volunteer, REVA University 9th Annual Convocation (2026)"],
   "certifications": [
-    "Embedded Systems Bootcamp (ETDA): Embedded C, 8051, ARM Cortex LPC1768, STM32",
-    "Getting Started with Cisco Packet Tracer, Cisco Networking Academy (2026)",
-    "Introduction to Self-Driving Cars, University of Toronto via Coursera (2026)"
+    "Fundamentals of Digital Design for VLSI Chip Design, L&T EduTech via Coursera (Oct 2026) | Verify",
+    "Introduction to the Internet of Things and Embedded Systems, UC Irvine via Coursera (Sep 2026) | Verify"
   ],
   "languages": ["English", "Kannada", "Hindi", "Marathi"],
   "links": {
     "github": "https://github.com/Adityaskumbar",
-    "linkedin": "https://www.linkedin.com/in/aditya-kumbar-ab980a299/",
-    "email": "adityakumbar3@gmail.com"
+    "linkedin": "https://www.linkedin.com/in/aditya-kumbar",
+    "email": "adityakumbar3@gmail.com",
+    "phone": "+91 6360815556"
   }
 }
